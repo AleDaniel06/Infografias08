@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Laboratorio T-SQL · Actividad No 08</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #f7c5c5;
+    --lavender:   #d8c9f7;
+    --mint:       #b8eed9;
+    --sky:        #bde3f7;
+    --peach:      #fddcb5;
+    --butter:     #faf0b8;
+    --lilac:      #e8d5f7;
+    --sage:       #c7e8c9;
+    --blush:      #f9d5e2;
+    --powder:     #cde8f7;
+    --ink:        #1a1a2e;
+    --ink2:       #16213e;
+    --ink3:       #0f3460;
+    --glass:      rgba(255,255,255,0.55);
+    --glass2:     rgba(255,255,255,0.80);
+    --shadow:     0 8px 32px rgba(80,60,120,0.13);
+    --shadow-lg:  0 20px 60px rgba(80,60,120,0.18);
+    --radius:     20px;
+    --radius-sm:  12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #f0e8ff 0%, #e8f7f0 30%, #fff5f0 60%, #e8f0ff 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 20%, rgba(216,201,247,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(184,238,217,0.45) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(189,227,247,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-pill {
+    background: var(--glass2);
+    border: 1.5px solid rgba(160,120,220,0.3);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7c4dff;
+    margin-bottom: 28px;
+    backdrop-filter: blur(12px);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #5c35cc 0%, #b03090 40%, #e05545 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: #5a4a7a;
+    font-weight: 400;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-badge {
+    background: var(--glass2);
+    border: 1px solid rgba(100,80,180,0.2);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a3a6a;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge span { color: #7c4dff; font-weight: 700; }
+
+  /* floating orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.25;
+    pointer-events: none;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+  .orb1 { width: 300px; height: 300px; background: var(--lavender); top: 5%; left: -8%; animation-delay: 0s; }
+  .orb2 { width: 200px; height: 200px; background: var(--mint);     top: 60%; right: -5%; animation-delay: 3s; }
+  .orb3 { width: 250px; height: 250px; background: var(--peach);    bottom: 5%; left: 30%; animation-delay: 6s; }
+  @keyframes floatOrb {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-30px) scale(1.06); }
+  }
+
+  /* ── SCROLL CTA ── */
+  .scroll-cta {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #7c6aaa;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .scroll-cta .arrow {
+    width: 36px; height: 36px;
+    border: 2px solid rgba(120,90,200,0.35);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ── NAV GRID ── */
+  .nav-section {
+    padding: 60px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #9a80cc;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    text-align: center;
+    color: var(--ink2);
+    margin-bottom: 48px;
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .proj-nav-card {
+    background: var(--glass2);
+    border: 1.5px solid rgba(160,120,220,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    display: block;
+  }
+  .proj-nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: rgba(160,120,220,0.5);
+  }
+  .proj-nav-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: #7c4dff;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .proj-nav-name {
+    font-size: 11px;
+    color: #6a5a8a;
+    font-weight: 500;
+  }
+
+  /* ── PROJECTS WRAPPER ── */
+  .projects-wrapper {
+    padding: 0 24px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  /* ── INFOGRAPHIC CARD ── */
+  .infographic {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.6s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* color themes per project */
+  .theme-rose     { --tc: #f7c5c5; --ta: #c05070; --tb: #fff0f3; --tl: #f0a0b5; }
+  .theme-lavender { --tc: #d8c9f7; --ta: #6040cc; --tb: #f5f0ff; --tl: #b090e8; }
+  .theme-mint     { --tc: #b8eed9; --ta: #207855; --tb: #f0fff8; --tl: #70d4a8; }
+  .theme-sky      { --tc: #bde3f7; --ta: #1565a0; --tb: #f0f8ff; --tl: #80c8f0; }
+  .theme-peach    { --tc: #fddcb5; --ta: #b05020; --tb: #fff8f0; --tl: #f5b070; }
+  .theme-butter   { --tc: #faf0b8; --ta: #7a6a00; --tb: #fffde8; --tl: #e8d040; }
+  .theme-lilac    { --tc: #e8d5f7; --ta: #7030b0; --tb: #faf5ff; --tl: #c090e0; }
+  .theme-sage     { --tc: #c7e8c9; --ta: #2a6835; --tb: #f5fff5; --tl: #88c890; }
+  .theme-blush    { --tc: #f9d5e2; --ta: #b03060; --tb: #fff5f8; --tl: #f09ab8; }
+  .theme-powder   { --tc: #cde8f7; --ta: #1a5080; --tb: #f0f8ff; --tl: #80b8e0; }
+
+  .infographic-header {
+    background: var(--tc);
+    padding: 36px 40px 32px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .infographic-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ta), transparent);
+    opacity: 0.5;
+  }
+  .proj-number-badge {
+    flex-shrink: 0;
+    width: 70px; height: 70px;
+    border-radius: 18px;
+    background: var(--ta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Fira Code', monospace;
+  }
+  .proj-number-badge .proj-label { font-size: 9px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.8; }
+  .proj-number-badge .proj-num   { font-size: 26px; font-weight: 700; line-height: 1; }
+  .header-text { flex: 1; }
+  .header-text .proj-category {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ta);
+    margin-bottom: 6px;
+    opacity: 0.8;
+  }
+  .header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 800;
+    color: var(--ink2);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header-text .enunciado {
+    font-size: 15px;
+    color: #4a3a5a;
+    line-height: 1.5;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .header-deco {
+    position: absolute;
+    right: 30px; top: 20px;
+    font-size: 80px;
+    opacity: 0.07;
+    font-family: 'Fira Code', monospace;
+    font-weight: 700;
+    color: var(--ta);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .infographic-body {
+    background: var(--tb);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 720px) {
+    .infographic-body { grid-template-columns: 1fr; padding: 24px 20px; }
+    .infographic-header { padding: 24px 20px; flex-wrap: wrap; }
+    .header-deco { display: none; }
+  }
+
+  /* Code block */
+  .code-panel {
+    background: var(--ink2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .code-panel-header {
+    background: var(--ink);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ff6b6b; }
+  .dot-y { background: #ffd93d; }
+  .dot-g { background: #6bcb77; }
+  .code-panel-title {
+    margin-left: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    color: #8899aa;
+    font-weight: 400;
+  }
+  .code-panel pre {
+    padding: 20px 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #e0e8f8;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw  { color: #c792ea; font-weight: 600; }
+  .fn  { color: #82aaff; }
+  .str { color: #c3e88d; }
+  .num { color: #f78c6c; }
+  .cm  { color: #546e7a; font-style: italic; }
+  .op  { color: #89ddff; }
+  .al  { color: #ffcb6b; }
+
+  /* Result panel */
+  .result-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .result-table-wrap {
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1.5px solid var(--tl);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .result-table-wrap .rt-header {
+    background: var(--tc);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rt-header .rt-icon { font-size: 16px; }
+  .rt-header .rt-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ta);
+  }
+  table.rt {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.rt th {
+    background: var(--tc);
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--ta);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--tl);
+  }
+  table.rt td {
+    padding: 8px 14px;
+    color: #2a2a3a;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+  }
+  table.rt tr:last-child td { border-bottom: none; }
+  table.rt tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+  .rt-more {
+    padding: 8px 14px;
+    font-size: 11px;
+    color: #888;
+    font-style: italic;
+    text-align: center;
+    background: rgba(0,0,0,0.02);
+  }
+
+  /* Explanation */
+  .explain-panel {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    border-left: 4px solid var(--ta);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .explain-panel h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ta);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .explain-panel p {
+    font-size: 13.5px;
+    color: #4a4a6a;
+    line-height: 1.65;
+  }
+  .explain-panel .concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .concept-tag {
+    background: var(--tc);
+    color: var(--ta);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'Fira Code', monospace;
+  }
+
+  /* Flow diagram */
+  .flow-panel {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    border: 1.5px solid var(--tl);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .flow-panel h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ta);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .flow-step-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--tc);
+    border: 2px solid var(--tl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ta);
+  }
+  .flow-step-text {
+    font-size: 13px;
+    color: #3a3a5a;
+    line-height: 1.4;
+  }
+  .flow-step-text strong { color: var(--ta); }
+  .flow-connector {
+    width: 2px; height: 10px;
+    background: var(--tl);
+    margin-left: 13px;
+    border-radius: 2px;
+  }
+
+  /* Full-width explanation for single-column overrides */
+  .full-width { grid-column: 1 / -1; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    padding: 20px;
+    color: #b0a0d0;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 50px 20px 80px;
+    background: var(--ink2);
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    line-height: 2;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+  footer .f-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #d8c9f7, #b8eed9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── STICKY COUNTER ── */
+  .sticky-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(160,120,220,0.2);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5a4a7a;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-bar .sb-brand { font-family: 'Fira Code', monospace; font-weight: 600; color: #7c4dff; }
+  .sticky-bar .sb-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sb-track {
+    width: 120px; height: 6px;
+    background: rgba(160,120,220,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .sb-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c4dff, #b03090);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sb-brand">T-SQL · Lab 08</span>
+  <div class="sb-progress">
+    <span id="sbLabel">Proyecto 1/30</span>
+    <div class="sb-track"><div class="sb-fill" id="sbFill"></div></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-pill">✦ Actividad No 08 · UPLA · Base de Datos II</div>
+  <h1>Consultas Básicas<br>en T-SQL</h1>
+  <p class="hero-sub">Guía de Laboratorio · Row-Level Processing · 30 Proyectos Documentados con Infografías Técnicas</p>
+  <div class="hero-meta">
+    <div class="hero-badge">📚 <span>30</span> Proyectos</div>
+    <div class="hero-badge">🗄️ BD <span>InventarioTecnológico</span></div>
+    <div class="hero-badge">⚙️ <span>SQL Server</span> · T-SQL</div>
+    <div class="hero-badge">👨‍🏫 Mg. Ing. <span>Raúl Fernández</span></div>
+  </div>
+  <div class="scroll-cta">
+    EXPLORAR PROYECTOS
+    <div class="arrow">↓</div>
+  </div>
+</section>
+
+<!-- NAV GRID -->
+<section class="nav-section">
+  <p class="section-label">✦ Navegación Rápida</p>
+  <h2 class="section-title">Índice de Proyectos</h2>
+  <div class="proj-grid">
+    <a class="proj-nav-card" href="#p1"><span class="proj-nav-num">01</span><span class="proj-nav-name">SELECT *</span></a>
+    <a class="proj-nav-card" href="#p2"><span class="proj-nav-num">02</span><span class="proj-nav-name">Columnas específicas</span></a>
+    <a class="proj-nav-card" href="#p3"><span class="proj-nav-num">03</span><span class="proj-nav-name">Alias columnas</span></a>
+    <a class="proj-nav-card" href="#p4"><span class="proj-nav-num">04</span><span class="proj-nav-name">Alias tablas</span></a>
+    <a class="proj-nav-card" href="#p5"><span class="proj-nav-num">05</span><span class="proj-nav-name">Renombrar cols</span></a>
+    <a class="proj-nav-card" href="#p6"><span class="proj-nav-num">06</span><span class="proj-nav-name">Suma RAM</span></a>
+    <a class="proj-nav-card" href="#p7"><span class="proj-nav-num">07</span><span class="proj-nav-name">Multiplicar disco</span></a>
+    <a class="proj-nav-card" href="#p8"><span class="proj-nav-num">08</span><span class="proj-nav-name">División segura</span></a>
+    <a class="proj-nav-card" href="#p9"><span class="proj-nav-num">09</span><span class="proj-nav-name">Precedencia ops</span></a>
+    <a class="proj-nav-card" href="#p10"><span class="proj-nav-num">10</span><span class="proj-nav-name">Valores NULL</span></a>
+    <a class="proj-nav-card" href="#p11"><span class="proj-nav-num">11</span><span class="proj-nav-name">Concat. simple</span></a>
+    <a class="proj-nav-card" href="#p12"><span class="proj-nav-num">12</span><span class="proj-nav-name">Concat. equipo</span></a>
+    <a class="proj-nav-card" href="#p13"><span class="proj-nav-num">13</span><span class="proj-nav-name">Concat. espacios</span></a>
+    <a class="proj-nav-card" href="#p14"><span class="proj-nav-num">14</span><span class="proj-nav-name">CONCAT c/NULL</span></a>
+    <a class="proj-nav-card" href="#p15"><span class="proj-nav-num">15</span><span class="proj-nav-name">COALESCE</span></a>
+    <a class="proj-nav-card" href="#p16"><span class="proj-nav-num">16</span><span class="proj-nav-name">Igualdad</span></a>
+    <a class="proj-nav-card" href="#p17"><span class="proj-nav-num">17</span><span class="proj-nav-name">Desigualdad</span></a>
+    <a class="proj-nav-card" href="#p18"><span class="proj-nav-num">18</span><span class="proj-nav-name">Mayor que</span></a>
+    <a class="proj-nav-card" href="#p19"><span class="proj-nav-num">19</span><span class="proj-nav-name">AND</span></a>
+    <a class="proj-nav-card" href="#p20"><span class="proj-nav-num">20</span><span class="proj-nav-name">OR + paréntesis</span></a>
+    <a class="proj-nav-card" href="#p21"><span class="proj-nav-num">21</span><span class="proj-nav-name">LIKE %</span></a>
+    <a class="proj-nav-card" href="#p22"><span class="proj-nav-num">22</span><span class="proj-nav-name">LIKE _</span></a>
+    <a class="proj-nav-card" href="#p23"><span class="proj-nav-num">23</span><span class="proj-nav-name">BETWEEN</span></a>
+    <a class="proj-nav-card" href="#p24"><span class="proj-nav-num">24</span><span class="proj-nav-name">IN explícito</span></a>
+    <a class="proj-nav-card" href="#p25"><span class="proj-nav-num">25</span><span class="proj-nav-name">IN subconsulta</span></a>
+    <a class="proj-nav-card" href="#p26"><span class="proj-nav-num">26</span><span class="proj-nav-name">YEAR()</span></a>
+    <a class="proj-nav-card" href="#p27"><span class="proj-nav-num">27</span><span class="proj-nav-name">MONTH/DAY</span></a>
+    <a class="proj-nav-card" href="#p28"><span class="proj-nav-num">28</span><span class="proj-nav-name">DATEADD</span></a>
+    <a class="proj-nav-card" href="#p29"><span class="proj-nav-num">29</span><span class="proj-nav-name">DATEDIFF</span></a>
+    <a class="proj-nav-card" href="#p30"><span class="proj-nav-num">30</span><span class="proj-nav-name">CONVERT fecha</span></a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div class="projects-wrapper">
+
+<!-- ══════════════════════════════════════════════════════════════
+  PROYECTO 1
+══════════════════════════════════════════════════════════════ -->
+<div class="infographic theme-sky" id="p1">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">01</span></div>
+    <div class="header-text">
+      <p class="proj-category">Consulta Básica · SELECT *</p>
+      <h2>Mostrar Todos los Registros de la Tabla Equipo</h2>
+      <p class="enunciado">Mostrar todos los registros de la tabla EQUIPO sin ningún filtro aplicado.</p>
+    </div>
+    <div class="header-deco">SELECT</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Cod_Almacen</th><th>Estado</th><th>Fecha_Registro</th></tr>
+          <tr><td>TEC-001</td><td>ALM-101</td><td>BUENO</td><td>2026-01-10</td></tr>
+          <tr><td>TEC-002</td><td>ALM-102</td><td>BUENO</td><td>2026-01-11</td></tr>
+          <tr><td>TEC-003</td><td>ALM-103</td><td>REGULAR</td><td>2026-01-12</td></tr>
+          <tr><td>TEC-004</td><td>ALM-104</td><td>BUENO</td><td>2026-01-13</td></tr>
+        </table>
+        <div class="rt-more">... 50 registros en total</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Usamos <strong>SELECT *</strong> para proyectar todas las columnas disponibles en la tabla <strong>EQUIPO</strong>. El asterisco (*) es un comodín que indica "todas las columnas". No se aplica ningún filtro WHERE, por lo tanto se retornan los <strong>50 registros</strong> insertados. Ideal para inspección rápida de datos.</p>
+      <div class="concept-tags"><span class="concept-tag">SELECT</span><span class="concept-tag">FROM</span><span class="concept-tag">Proyección total</span><span class="concept-tag">DML</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 2 ══ -->
+<div class="infographic theme-mint" id="p2">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">02</span></div>
+    <div class="header-text">
+      <p class="proj-category">Proyección Selectiva</p>
+      <h2>Mostrar Columnas Específicas de Usuarios</h2>
+      <p class="enunciado">Mostrar únicamente el código y nombre de los usuarios.</p>
+    </div>
+    <div class="header-deco">COLS</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> id_usuario<span class="op">,</span> Nombre_Usuario
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_usuario</th><th>Nombre_Usuario</th></tr>
+          <tr><td>1</td><td>Juan Perez</td></tr>
+          <tr><td>2</td><td>Ana Gomez</td></tr>
+          <tr><td>3</td><td>Carlos Ruiz</td></tr>
+          <tr><td>4</td><td>Maria Torres</td></tr>
+        </table>
+        <div class="rt-more">... 50 usuarios</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>En lugar del comodín *, listamos explícitamente las columnas que nos interesan: <strong>id_usuario</strong> y <strong>Nombre_Usuario</strong>. Esto reduce el ancho del resultado y es una buena práctica en producción, ya que evita transferir columnas innecesarias (como contraseñas o datos sensibles).</p>
+      <div class="concept-tags"><span class="concept-tag">Proyección selectiva</span><span class="concept-tag">Lista de columnas</span><span class="concept-tag">Buenas prácticas</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 3 ══ -->
+<div class="infographic theme-lavender" id="p3">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">03</span></div>
+    <div class="header-text">
+      <p class="proj-category">Alias de Columnas</p>
+      <h2>Alias Personalizados para Columnas</h2>
+      <p class="enunciado">Mostrar el nombre del usuario utilizando alias personalizados.</p>
+    </div>
+    <div class="header-deco">AS</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_usuario  <span class="kw">AS</span> [Código de Usuario]<span class="op">,</span>
+  Nombre_Usuario <span class="kw">AS</span> [Nombre Completo]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Código de Usuario</th><th>Nombre Completo</th></tr>
+          <tr><td>1</td><td>Juan Perez</td></tr>
+          <tr><td>2</td><td>Ana Gomez</td></tr>
+          <tr><td>3</td><td>Carlos Ruiz</td></tr>
+        </table>
+        <div class="rt-more">... 50 filas</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>La cláusula <strong>AS</strong> renombra el encabezado de la columna en el resultado. Cuando el alias contiene espacios, se encierra en corchetes <code>[ ]</code>. Esto mejora la legibilidad del reporte sin modificar la estructura de la base de datos.</p>
+      <div class="concept-tags"><span class="concept-tag">AS alias</span><span class="concept-tag">[ ] corchetes</span><span class="concept-tag">Encabezados amigables</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 4 ══ -->
+<div class="infographic theme-peach" id="p4">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">04</span></div>
+    <div class="header-text">
+      <p class="proj-category">Alias de Tablas</p>
+      <h2>Alias para la Tabla DEPENDENCIA</h2>
+      <p class="enunciado">Mostrar datos de la tabla DEPENDENCIA utilizando alias de tabla.</p>
+    </div>
+    <div class="header-deco">AS d</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  d<span class="op">.</span>id_dependencia<span class="op">,</span>
+  d<span class="op">.</span>Nombre_Dependencia
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">DEPENDENCIA</span> <span class="kw">AS</span> d<span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_dependencia</th><th>Nombre_Dependencia</th></tr>
+          <tr><td>1</td><td>Unidad de Tecnología</td></tr>
+          <tr><td>2</td><td>Contabilidad</td></tr>
+          <tr><td>3</td><td>Recursos Humanos</td></tr>
+        </table>
+        <div class="rt-more">... 50 dependencias</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Con <strong>AS d</strong> asignamos la letra <strong>d</strong> como apodo de la tabla DEPENDENCIA. Luego prefijamos cada columna con <code>d.</code> para indicar de qué tabla provienen. Esta práctica es esencial en consultas con múltiples tablas (JOIN), donde dos tablas pueden tener columnas con el mismo nombre.</p>
+      <div class="concept-tags"><span class="concept-tag">Alias tabla</span><span class="concept-tag">Prefijo columna</span><span class="concept-tag">Legibilidad JOIN</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 5 ══ -->
+<div class="infographic theme-rose" id="p5">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">05</span></div>
+    <div class="header-text">
+      <p class="proj-category">Columnas Renombradas</p>
+      <h2>Información de Equipos con Nombres Amigables</h2>
+      <p class="enunciado">Mostrar información de equipos con nombres de columna más descriptivos.</p>
+    </div>
+    <div class="header-deco">RENAME</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia  <span class="kw">AS</span> [Código Tecnológico]<span class="op">,</span>
+  Cod_Almacen     <span class="kw">AS</span> [Código Almacén]<span class="op">,</span>
+  Estado          <span class="kw">AS</span> [Condición Física]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Código Tecnológico</th><th>Código Almacén</th><th>Condición Física</th></tr>
+          <tr><td>TEC-001</td><td>ALM-101</td><td>BUENO</td></tr>
+          <tr><td>TEC-002</td><td>ALM-102</td><td>BUENO</td></tr>
+          <tr><td>TEC-006</td><td>ALM-106</td><td>MALO</td></tr>
+        </table>
+        <div class="rt-more">... 50 filas</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Aplicamos alias a múltiples columnas para generar encabezados en español y con mayor claridad. <strong>Cod_Tecnologia</strong> → "Código Tecnológico", <strong>Estado</strong> → "Condición Física". Esto resulta clave para reportes dirigidos a usuarios no técnicos.</p>
+      <div class="concept-tags"><span class="concept-tag">Multi-alias</span><span class="concept-tag">Presentación</span><span class="concept-tag">Reportes</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 6 ══ -->
+<div class="infographic theme-butter" id="p6">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">06</span></div>
+    <div class="header-text">
+      <p class="proj-category">Aritmética · Suma</p>
+      <h2>Suma de Memoria RAM Proyectada (+4 GB)</h2>
+      <p class="enunciado">Sumar 4 GB adicionales a la memoria RAM mostrada.</p>
+    </div>
+    <div class="header-deco">+ 4</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_hardware<span class="op">,</span>
+  RAM_GB              <span class="kw">AS</span> [RAM Actual]<span class="op">,</span>
+  <span class="op">(</span>RAM_GB <span class="op">+</span> <span class="num">4</span><span class="op">)</span>         <span class="kw">AS</span> [RAM Proyectada]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>RAM Actual</th><th>RAM Proyectada</th></tr>
+          <tr><td>1</td><td>8 GB</td><td>12 GB</td></tr>
+          <tr><td>2</td><td>16 GB</td><td>20 GB</td></tr>
+          <tr><td>4</td><td>32 GB</td><td>36 GB</td></tr>
+        </table>
+        <div class="rt-more">... 50 registros</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Aplicamos una <strong>columna calculada</strong> sumando un literal numérico (<code>+ 4</code>) al campo RAM_GB. SQL Server evalúa la expresión fila por fila sin modificar los datos reales. El resultado es una columna virtual "RAM Proyectada" que muestra la memoria si se expandiera en 4 GB cada equipo.</p>
+      <div class="concept-tags"><span class="concept-tag">Columna calculada</span><span class="concept-tag">Operador +</span><span class="concept-tag">Aritmética inline</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 7 ══ -->
+<div class="infographic theme-sage" id="p7">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">07</span></div>
+    <div class="header-text">
+      <p class="proj-category">Aritmética · Multiplicación</p>
+      <h2>Doble de Almacenamiento en Disco</h2>
+      <p class="enunciado">Calcular el doble de la capacidad de almacenamiento de cada equipo.</p>
+    </div>
+    <div class="header-deco">× 2</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_hardware<span class="op">,</span>
+  Disco_Capacidad_GB     <span class="kw">AS</span> [Almacenamiento Original]<span class="op">,</span>
+  <span class="op">(</span>Disco_Capacidad_GB <span class="op">*</span> <span class="num">2</span><span class="op">)</span>  <span class="kw">AS</span> [Almacenamiento Duplicado]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Original (GB)</th><th>Duplicado (GB)</th></tr>
+          <tr><td>1</td><td>500</td><td>1000</td></tr>
+          <tr><td>2</td><td>1000</td><td>2000</td></tr>
+          <tr><td>4</td><td>2000</td><td>4000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Multiplicamos el campo <strong>Disco_Capacidad_GB</strong> por el literal <code>2</code>. Esto permite simular escenarios de planificación de capacidad (¿qué pasaría si duplicamos el almacenamiento?) sin alterar ningún dato en la tabla. La columna calculada vive solo en el resultado del SELECT.</p>
+      <div class="concept-tags"><span class="concept-tag">Operador *</span><span class="concept-tag">Capacidad proyectada</span><span class="concept-tag">Simulación</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 8 ══ -->
+<div class="infographic theme-blush" id="p8">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">08</span></div>
+    <div class="header-text">
+      <p class="proj-category">División Segura · NULLIF</p>
+      <h2>Evitar Errores de División por Cero</h2>
+      <p class="enunciado">Demostrar cómo evitar errores de división usando NULLIF.</p>
+    </div>
+    <div class="header-deco">÷0</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_hardware<span class="op">,</span>
+  RAM_GB<span class="op">,</span>
+  GPU_Memoria_GB<span class="op">,</span>
+  RAM_GB <span class="op">/</span> <span class="fn">NULLIF</span><span class="op">(</span>GPU_Memoria_GB<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+    <span class="kw">AS</span> [Ratio RAM<span class="op">/</span>GPU]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>RAM_GB</th><th>GPU_GB</th><th>Ratio RAM/GPU</th></tr>
+          <tr><td>1</td><td>8</td><td>0</td><td>NULL</td></tr>
+          <tr><td>2</td><td>16</td><td>4</td><td>4</td></tr>
+          <tr><td>4</td><td>32</td><td>8</td><td>4</td></tr>
+        </table>
+      </div>
+      <div class="flow-panel">
+        <h4>🔄 Flujo NULLIF</h4>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="flow-step-num">1</div><div class="flow-step-text"><strong>NULLIF(GPU, 0)</strong> evalúa cada fila</div></div>
+          <div class="flow-connector"></div>
+          <div class="flow-step"><div class="flow-step-num">2</div><div class="flow-step-text">Si GPU=0 → retorna <strong>NULL</strong></div></div>
+          <div class="flow-connector"></div>
+          <div class="flow-step"><div class="flow-step-num">3</div><div class="flow-step-text">RAM / NULL = <strong>NULL</strong> (sin error)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>NULLIF(expresión, valor)</strong> retorna NULL si la expresión es igual al valor especificado. Así, cuando GPU_Memoria_GB es 0, la división RAM/NULL produce NULL en lugar de lanzar el error "División por cero". Es el mecanismo estándar de T-SQL para divisiones seguras.</p>
+      <div class="concept-tags"><span class="concept-tag">NULLIF</span><span class="concept-tag">División segura</span><span class="concept-tag">Manejo errores</span><span class="concept-tag">NULL aritmético</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 9 ══ -->
+<div class="infographic theme-powder" id="p9">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">09</span></div>
+    <div class="header-text">
+      <p class="proj-category">Precedencia de Operadores</p>
+      <h2>Comparar con y sin Paréntesis</h2>
+      <p class="enunciado">Comparar operaciones matemáticas con y sin uso de paréntesis.</p>
+    </div>
+    <div class="header-deco">( )</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_hardware<span class="op">,</span>
+  <span class="op">(</span>RAM_GB <span class="op">+</span> GPU_Memoria_GB<span class="op">)</span> <span class="op">*</span> <span class="num">2</span>
+    <span class="kw">AS</span> [Con Paréntesis]<span class="op">,</span>
+  RAM_GB <span class="op">+</span> GPU_Memoria_GB <span class="op">*</span> <span class="num">2</span>
+    <span class="kw">AS</span> [Sin Paréntesis]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Con Paréntesis</th><th>Sin Paréntesis</th></tr>
+          <tr><td>2</td><td>(16+4)×2 = <strong>40</strong></td><td>16+(4×2) = <strong>24</strong></td></tr>
+          <tr><td>4</td><td>(32+8)×2 = <strong>80</strong></td><td>32+(8×2) = <strong>48</strong></td></tr>
+          <tr><td>11</td><td>(32+8)×2 = <strong>80</strong></td><td>32+(8×2) = <strong>48</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>SQL respeta la jerarquía algebraica: <strong>* se evalúa antes que +</strong>. Sin paréntesis, <code>GPU*2</code> se calcula primero y luego se suma RAM. Con paréntesis, <code>(RAM+GPU)</code> se calcula primero y el total se multiplica por 2. Los resultados difieren, lo que evidencia la importancia de los paréntesis en expresiones compuestas.</p>
+      <div class="concept-tags"><span class="concept-tag">Precedencia</span><span class="concept-tag">Paréntesis</span><span class="concept-tag">* antes que +</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 10 ══ -->
+<div class="infographic theme-lavender" id="p10">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">10</span></div>
+    <div class="header-text">
+      <p class="proj-category">Manejo de NULL · ISNULL</p>
+      <h2>Reemplazar Valores Nulos</h2>
+      <p class="enunciado">Mostrar valores nulos reemplazados con texto predeterminado.</p>
+    </div>
+    <div class="header-deco">NULL</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  <span class="fn">ISNULL</span><span class="op">(</span>Observacion<span class="op">,</span>
+    <span class="str">'Sin comentarios registrados'</span><span class="op">)</span>
+    <span class="kw">AS</span> [Observación Evaluada]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Observación Evaluada</th></tr>
+          <tr><td>TEC-001</td><td>Equipo nuevo de fábrica</td></tr>
+          <tr><td>TEC-002</td><td>Asignado a Contabilidad central</td></tr>
+          <tr><td>TEC-???</td><td>Sin comentarios registrados</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>ISNULL(expresión, valor_alternativo)</strong> comprueba si el campo es NULL. Si lo es, devuelve el valor alternativo; si no, devuelve el valor original. Es fundamental para reportes donde un NULL causaría confusión. La columna Observacion en EQUIPO tiene restricción NOT NULL, pero sirve como ejemplo del patrón.</p>
+      <div class="concept-tags"><span class="concept-tag">ISNULL</span><span class="concept-tag">NULL handling</span><span class="concept-tag">Valor por defecto</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 11 ══ -->
+<div class="infographic theme-mint" id="p11">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">11</span></div>
+    <div class="header-text">
+      <p class="proj-category">Concatenación Simple</p>
+      <h2>Mostrar Mensaje Personalizado con Texto</h2>
+      <p class="enunciado">Mostrar mensaje personalizado concatenando texto literal con datos.</p>
+    </div>
+    <div class="header-deco">+</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  <span class="str">'El equipo pertenece al área de: '</span>
+  <span class="op">+</span> Nombre_Dependencia
+    <span class="kw">AS</span> [Mensaje Informativo]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">DEPENDENCIA</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Mensaje Informativo</th></tr>
+          <tr><td>El equipo pertenece al área de: Unidad de Tecnología</td></tr>
+          <tr><td>El equipo pertenece al área de: Contabilidad</td></tr>
+          <tr><td>El equipo pertenece al área de: Recursos Humanos</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>En T-SQL el operador <strong>+</strong> concatena cadenas de texto. Unimos un literal ('El equipo pertenece al área de: ') con el contenido de la columna Nombre_Dependencia. El resultado es una oración completa generada dinámicamente para cada fila. Atención: si algún campo fuera NULL, el resultado sería NULL (diferencia con CONCAT).</p>
+      <div class="concept-tags"><span class="concept-tag">Concatenación +</span><span class="concept-tag">Texto literal</span><span class="concept-tag">Mensajes dinámicos</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 12 ══ -->
+<div class="infographic theme-sky" id="p12">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">12</span></div>
+    <div class="header-text">
+      <p class="proj-category">Concatenar Columnas</p>
+      <h2>Unir Marca y Modelo del Equipo</h2>
+      <p class="enunciado">Unir marca y modelo para generar una especificación completa.</p>
+    </div>
+    <div class="header-deco">MARCA</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  id_hardware<span class="op">,</span>
+  Marca <span class="op">+</span> <span class="str">' - '</span> <span class="op">+</span> Modelo
+    <span class="kw">AS</span> [Especificación Completa]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Especificación Completa</th></tr>
+          <tr><td>1</td><td>HP - EliteDesk 800</td></tr>
+          <tr><td>2</td><td>Dell - Latitude 3420</td></tr>
+          <tr><td>3</td><td>Lenovo - IdeaCentre</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Concatenamos dos columnas (Marca y Modelo) con un separador literal (<code>' - '</code>). El resultado es una columna calculada con la especificación completa del equipo. Esto es muy útil para generar etiquetas, informes o selects de combos en aplicaciones.</p>
+      <div class="concept-tags"><span class="concept-tag">Columnas + columnas</span><span class="concept-tag">Separador</span><span class="concept-tag">Etiquetas</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 13 ══ -->
+<div class="infographic theme-peach" id="p13">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">13</span></div>
+    <div class="header-text">
+      <p class="proj-category">Concatenación con CAST</p>
+      <h2>Información Formateada de Usuarios</h2>
+      <p class="enunciado">Mostrar información formateada con separadores y conversión de tipos.</p>
+    </div>
+    <div class="header-deco">CAST</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  <span class="str">'USUARIO: '</span> <span class="op">+</span> Nombre_Usuario
+  <span class="op">+</span> <span class="str">'   |   ID: '</span>
+  <span class="op">+</span> <span class="fn">CAST</span><span class="op">(</span>id_usuario <span class="kw">AS</span> <span class="fn">VARCHAR</span><span class="op">(</span><span class="num">10</span><span class="op">))</span>
+    <span class="kw">AS</span> [Línea Formateada]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Línea Formateada</th></tr>
+          <tr><td>USUARIO: Juan Perez   |   ID: 1</td></tr>
+          <tr><td>USUARIO: Ana Gomez   |   ID: 2</td></tr>
+          <tr><td>USUARIO: Carlos Ruiz   |   ID: 3</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>El campo <strong>id_usuario</strong> es INT y no puede concatenarse directamente con VARCHAR. Usamos <strong>CAST(id_usuario AS VARCHAR(10))</strong> para convertirlo a texto antes de la concatenación. Sin esta conversión, SQL Server lanzaría un error de tipos incompatibles. CAST es el estándar SQL; CONVERT es la alternativa T-SQL.</p>
+      <div class="concept-tags"><span class="concept-tag">CAST</span><span class="concept-tag">Conversión tipos</span><span class="concept-tag">INT → VARCHAR</span><span class="concept-tag">Formato</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 14 ══ -->
+<div class="infographic theme-sage" id="p14">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">14</span></div>
+    <div class="header-text">
+      <p class="proj-category">Concatenación Segura · CONCAT</p>
+      <h2>Concatenación con Valores Nulos</h2>
+      <p class="enunciado">Evitar problemas de concatenación cuando existe NULL usando CONCAT.</p>
+    </div>
+    <div class="header-deco">CONCAT</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  <span class="fn">CONCAT</span><span class="op">(</span>
+    <span class="str">'Equipo: '</span><span class="op">,</span>
+    Cod_Tecnologia<span class="op">,</span>
+    <span class="str">' - Obs: '</span><span class="op">,</span>
+    Observacion
+  <span class="op">)</span> <span class="kw">AS</span> [Resultado Seguro]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Resultado Seguro</th></tr>
+          <tr><td>Equipo: TEC-001 - Obs: Equipo nuevo de fábrica</td></tr>
+          <tr><td>Equipo: TEC-002 - Obs: Asignado a Contabilidad central</td></tr>
+          <tr><td>Equipo: TEC-??  - Obs: (vacío si NULL)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>CONCAT()</strong> es superior al operador + para concatenaciones porque trata los NULL como cadena vacía en lugar de propagar NULL al resultado completo. Si Observacion fuera NULL, el operador + daría NULL en toda la fila; CONCAT simplemente omite el valor nulo y sigue concatenando el resto.</p>
+      <div class="concept-tags"><span class="concept-tag">CONCAT</span><span class="concept-tag">NULL = vacío</span><span class="concept-tag">Concat segura</span><span class="concept-tag">vs operador +</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 15 ══ -->
+<div class="infographic theme-rose" id="p15">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">15</span></div>
+    <div class="header-text">
+      <p class="proj-category">Valores Alternativos · COALESCE</p>
+      <h2>Mostrar el Primer Valor No Nulo</h2>
+      <p class="enunciado">Mostrar valores alternativos con jerarquía usando COALESCE.</p>
+    </div>
+    <div class="header-deco">??</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  <span class="fn">COALESCE</span><span class="op">(</span>
+    Observacion<span class="op">,</span>
+    Anydesk_Cod<span class="op">,</span>
+    <span class="str">'Sin Datos de Contacto'</span>
+  <span class="op">)</span> <span class="kw">AS</span> [Contacto Primario]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Contacto Primario</th></tr>
+          <tr><td>TEC-001</td><td>Equipo nuevo de fábrica</td></tr>
+          <tr><td>TEC-006</td><td>Disco mecánico dañado</td></tr>
+        </table>
+      </div>
+      <div class="flow-panel">
+        <h4>🔄 Lógica COALESCE</h4>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="flow-step-num">1</div><div class="flow-step-text">¿Observacion ≠ NULL? → úsalo</div></div>
+          <div class="flow-connector"></div>
+          <div class="flow-step"><div class="flow-step-num">2</div><div class="flow-step-text">¿Anydesk_Cod ≠ NULL? → úsalo</div></div>
+          <div class="flow-connector"></div>
+          <div class="flow-step"><div class="flow-step-num">3</div><div class="flow-step-text">Usar literal por defecto</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>COALESCE(v1, v2, v3, ...)</strong> devuelve el primer valor no nulo de la lista. Es más potente que ISNULL porque acepta múltiples alternativas. Ideal para "cascada de fallback": intenta Observacion, luego Anydesk_Cod, y finalmente el texto por defecto.</p>
+      <div class="concept-tags"><span class="concept-tag">COALESCE</span><span class="concept-tag">Primer no-NULL</span><span class="concept-tag">Fallback en cascada</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 16 ══ -->
+<div class="infographic theme-sky" id="p16">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">16</span></div>
+    <div class="header-text">
+      <p class="proj-category">Filtro · Operador =</p>
+      <h2>Equipos de Marca HP</h2>
+      <p class="enunciado">Mostrar únicamente los equipos cuya marca es HP.</p>
+    </div>
+    <div class="header-deco">WHERE</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span>
+<span class="kw">WHERE</span> Marca <span class="op">=</span> <span class="str">'HP'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Marca</th><th>Modelo</th><th>Tipo</th></tr>
+          <tr><td>1</td><td>HP</td><td>EliteDesk 800</td><td>ESCRITORIO</td></tr>
+          <tr><td>6</td><td>HP</td><td>ProDesk 400</td><td>ESCRITORIO</td></tr>
+          <tr><td>7</td><td>HP</td><td>205 G4</td><td>ALL IN ONE</td></tr>
+          <tr><td>11</td><td>HP</td><td>Z2 Tower</td><td>ESCRITORIO</td></tr>
+        </table>
+        <div class="rt-more">... varios registros HP</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>La cláusula <strong>WHERE</strong> filtra filas antes de devolverlas. El operador <strong>=</strong> compara exactamente el valor del campo con el literal 'HP'. SQL Server es case-insensitive por defecto en la collation Latin, así que 'HP', 'hp' y 'Hp' serían equivalentes (depende del collation configurado).</p>
+      <div class="concept-tags"><span class="concept-tag">WHERE</span><span class="concept-tag">Operador =</span><span class="concept-tag">Filtro exacto</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 17 ══ -->
+<div class="infographic theme-lavender" id="p17">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">17</span></div>
+    <div class="header-text">
+      <p class="proj-category">Filtro · Desigualdad &lt;&gt;</p>
+      <h2>Equipos que NO son de Marca HP</h2>
+      <p class="enunciado">Mostrar equipos que no son HP usando operador de desigualdad.</p>
+    </div>
+    <div class="header-deco">&lt;&gt;</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span>
+<span class="kw">WHERE</span> Marca <span class="op">&lt;&gt;</span> <span class="str">'HP'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Marca</th><th>Modelo</th></tr>
+          <tr><td>2</td><td>Dell</td><td>Latitude 3420</td></tr>
+          <tr><td>3</td><td>Lenovo</td><td>IdeaCentre</td></tr>
+          <tr><td>4</td><td>Asus</td><td>ROG Strix</td></tr>
+          <tr><td>5</td><td>Acer</td><td>Nitro 5</td></tr>
+        </table>
+        <div class="rt-more">... todos excepto HP</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>&lt;&gt;</strong> es el operador de desigualdad estándar SQL (equivalente a <code>!=</code> en T-SQL). Excluye todas las filas donde Marca es exactamente 'HP'. Retorna Dell, Lenovo, Asus, Acer, Apple, MSI y Genérico. Nota: los NULLs no se incluyen en ningún operador de comparación directa.</p>
+      <div class="concept-tags"><span class="concept-tag">&lt;&gt; desigualdad</span><span class="concept-tag">Exclusión</span><span class="concept-tag">!= alternativa</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 18 ══ -->
+<div class="infographic theme-peach" id="p18">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">18</span></div>
+    <div class="header-text">
+      <p class="proj-category">Filtro · Mayor que ></p>
+      <h2>Usuarios con ID Mayor a 10</h2>
+      <p class="enunciado">Mostrar equipos con id mayor a 10.</p>
+    </div>
+    <div class="header-deco">&gt; 10</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span>
+<span class="kw">WHERE</span> id_usuario <span class="op">&gt;</span> <span class="num">10</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_usuario</th><th>Nombre_Usuario</th><th>id_dependencia</th></tr>
+          <tr><td>11</td><td>Miguel Angel</td><td>11</td></tr>
+          <tr><td>12</td><td>Rosa Linda</td><td>12</td></tr>
+          <tr><td>13</td><td>Roberto Carlos</td><td>13</td></tr>
+          <tr><td>...</td><td>...</td><td>...</td></tr>
+          <tr><td>50</td><td>Daniela Bravo</td><td>50</td></tr>
+        </table>
+        <div class="rt-more">40 usuarios (ID 11-50)</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>El operador <strong>&gt;</strong> (mayor que estricto) filtra las filas cuyo id_usuario es superior a 10, excluyendo el propio 10. Retorna 40 registros (del 11 al 50). Para incluir el 10 se usaría <code>&gt;=</code>. Estos operadores funcionan tanto para números como para fechas y cadenas de texto.</p>
+      <div class="concept-tags"><span class="concept-tag">Operador &gt;</span><span class="concept-tag">Rango numérico</span><span class="concept-tag">Filtro ID</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 19 ══ -->
+<div class="infographic theme-butter" id="p19">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">19</span></div>
+    <div class="header-text">
+      <p class="proj-category">Operador AND</p>
+      <h2>Laptops de Marca HP</h2>
+      <p class="enunciado">Mostrar laptops HP combinando dos condiciones con AND.</p>
+    </div>
+    <div class="header-deco">AND</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span>
+<span class="kw">WHERE</span>
+  Tipo_Computadora <span class="op">=</span> <span class="str">'LAPTOP'</span>
+  <span class="kw">AND</span> Marca <span class="op">=</span> <span class="str">'HP'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hw</th><th>Tipo</th><th>Marca</th><th>Modelo</th></tr>
+          <tr><td>15</td><td>LAPTOP</td><td>HP</td><td>ProBook 440</td></tr>
+          <tr><td>35</td><td>LAPTOP</td><td>HP</td><td>EliteBook 840</td></tr>
+        </table>
+        <div class="rt-more">Solo los que son LAPTOP y HP simultáneamente</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>AND</strong> requiere que AMBAS condiciones sean verdaderas simultáneamente para incluir la fila. Un equipo HP pero ESCRITORIO no pasa; una LAPTOP de Dell tampoco. Solo los que sean LAPTOP <em>y</em> HP al mismo tiempo son retornados. AND reduce el conjunto de resultados.</p>
+      <div class="concept-tags"><span class="concept-tag">AND</span><span class="concept-tag">Doble condición</span><span class="concept-tag">Intersección lógica</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 20 ══ -->
+<div class="infographic theme-blush" id="p20">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">20</span></div>
+    <div class="header-text">
+      <p class="proj-category">Operador OR + Paréntesis</p>
+      <h2>Equipos HP o Dell Tipo Laptop</h2>
+      <p class="enunciado">Mostrar equipos HP o Dell tipo laptop usando OR y paréntesis.</p>
+    </div>
+    <div class="header-deco">OR</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span>
+<span class="kw">WHERE</span>
+  <span class="op">(</span>Marca <span class="op">=</span> <span class="str">'HP'</span> <span class="kw">OR</span> Marca <span class="op">=</span> <span class="str">'Dell'</span><span class="op">)</span>
+  <span class="kw">AND</span> Tipo_Computadora <span class="op">=</span> <span class="str">'LAPTOP'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hw</th><th>Marca</th><th>Modelo</th><th>Tipo</th></tr>
+          <tr><td>2</td><td>Dell</td><td>Latitude 3420</td><td>LAPTOP</td></tr>
+          <tr><td>15</td><td>HP</td><td>ProBook 440</td><td>LAPTOP</td></tr>
+          <tr><td>22</td><td>Dell</td><td>Latitude 5420</td><td>LAPTOP</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>Los paréntesis en <code>(Marca='HP' OR Marca='Dell')</code> agrupan la condición OR, que actúa como una sola unidad. Luego AND requiere que el tipo también sea LAPTOP. Sin paréntesis, el AND entre Dell y LAPTOP se evaluaría primero (AND tiene mayor precedencia que OR), dando un resultado incorrecto.</p>
+      <div class="concept-tags"><span class="concept-tag">OR</span><span class="concept-tag">AND con paréntesis</span><span class="concept-tag">Precedencia lógica</span><span class="concept-tag">Agrupación</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 21 ══ -->
+<div class="infographic theme-mint" id="p21">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">21</span></div>
+    <div class="header-text">
+      <p class="proj-category">Búsqueda de Patrones · LIKE %</p>
+      <h2>Usuarios que Empiezan con "U"</h2>
+      <p class="enunciado">Buscar usuarios cuyo nombre comienza con la letra U.</p>
+    </div>
+    <div class="header-deco">LIKE</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span>
+<span class="kw">WHERE</span> Nombre_Usuario
+  <span class="kw">LIKE</span> <span class="str">'U%'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_usuario</th><th>Nombre_Usuario</th></tr>
+          <tr><td>15</td><td>Ulises Vargas</td></tr>
+          <tr><td>26</td><td>Ursula Mendoza</td></tr>
+        </table>
+        <div class="rt-more">Solo nombres que empiezan con U</div>
+      </div>
+      <div class="explain-panel">
+        <h4>📌 Comodines LIKE</h4>
+        <p><strong>%</strong> → cero o más caracteres cualesquiera<br><strong>_</strong> → exactamente un carácter<br><strong>'U%'</strong> = empieza con U + cualquier cosa</p>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>LIKE 'U%'</strong> busca cadenas que inicien con U seguido de cualquier número de caracteres. El símbolo <code>%</code> es el comodín de "cero o más caracteres". Solo Ulises Vargas y Ursula Mendoza cumplen en esta base de datos. LIKE es case-insensitive en SQL Server por defecto.</p>
+      <div class="concept-tags"><span class="concept-tag">LIKE</span><span class="concept-tag">% comodín</span><span class="concept-tag">Pattern matching</span><span class="concept-tag">Prefijo</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 22 ══ -->
+<div class="infographic theme-sky" id="p22">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">22</span></div>
+    <div class="header-text">
+      <p class="proj-category">LIKE con Guion Bajo _</p>
+      <h2>Patrón Posicional en Código de Equipo</h2>
+      <p class="enunciado">Buscar usuarios con patrón específico usando guión bajo.</p>
+    </div>
+    <div class="header-deco">TEC-00_</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span>
+<span class="kw">WHERE</span> Cod_Tecnologia
+  <span class="kw">LIKE</span> <span class="str">'TEC-00_'</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Estado</th></tr>
+          <tr><td>TEC-001</td><td>BUENO</td></tr>
+          <tr><td>TEC-002</td><td>BUENO</td></tr>
+          <tr><td>TEC-003</td><td>REGULAR</td></tr>
+          <tr><td>TEC-004</td><td>BUENO</td></tr>
+          <tr><td>TEC-005</td><td>BUENO</td></tr>
+          <tr><td>TEC-006</td><td>MALO</td></tr>
+          <tr><td>TEC-007</td><td>MEDIO</td></tr>
+          <tr><td>TEC-008</td><td>BUENO</td></tr>
+          <tr><td>TEC-009</td><td>REGULAR</td></tr>
+        </table>
+        <div class="rt-more">TEC-001 a TEC-009</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>El guion bajo <strong>_</strong> en LIKE representa exactamente <strong>un carácter</strong> en esa posición. 'TEC-00_' coincide con TEC-001 hasta TEC-009 (7 caracteres fijos: T-E-C---0-0 + exactamente 1 dígito). TEC-010 en adelante tiene 7 caracteres base + 2 en los últimos, por lo que no coincide. Es ideal para validar formatos de códigos.</p>
+      <div class="concept-tags"><span class="concept-tag">LIKE _</span><span class="concept-tag">Un carácter exacto</span><span class="concept-tag">Formato código</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 23 ══ -->
+<div class="infographic theme-lavender" id="p23">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">23</span></div>
+    <div class="header-text">
+      <p class="proj-category">Rango · BETWEEN</p>
+      <h2>Usuarios con IDs entre 5 y 15</h2>
+      <p class="enunciado">Mostrar equipos con IDs entre 5 y 15 usando BETWEEN.</p>
+    </div>
+    <div class="header-deco">5 ↔ 15</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span>
+<span class="kw">WHERE</span> id_usuario
+  <span class="kw">BETWEEN</span> <span class="num">5</span> <span class="kw">AND</span> <span class="num">15</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_usuario</th><th>Nombre_Usuario</th></tr>
+          <tr><td>5</td><td>Luis Fernandez</td></tr>
+          <tr><td>6</td><td>Elena Rojas</td></tr>
+          <tr><td>10</td><td>Carmen Vega</td></tr>
+          <tr><td>15</td><td>Ulises Vargas</td></tr>
+        </table>
+        <div class="rt-more">IDs 5 al 15 inclusive (11 registros)</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>BETWEEN x AND y</strong> incluye ambos extremos (es equivalente a <code>id &gt;= 5 AND id &lt;= 15</code>). Es más legible que usar dos comparadores. Funciona para números, fechas y cadenas. Retorna 11 usuarios (del 5 al 15 inclusive).</p>
+      <div class="concept-tags"><span class="concept-tag">BETWEEN</span><span class="concept-tag">Rango inclusivo</span><span class="concept-tag">&gt;= AND &lt;=</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 24 ══ -->
+<div class="infographic theme-sage" id="p24">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">24</span></div>
+    <div class="header-text">
+      <p class="proj-category">Lista de Valores · IN</p>
+      <h2>Equipos HP y Dell (Lista Explícita)</h2>
+      <p class="enunciado">Mostrar equipos HP y Dell usando IN con valores explícitos.</p>
+    </div>
+    <div class="header-deco">IN</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">ESPECIFICACION_HARDWARE</span>
+<span class="kw">WHERE</span> Marca
+  <span class="kw">IN</span> <span class="op">(</span><span class="str">'HP'</span><span class="op">,</span> <span class="str">'Dell'</span><span class="op">)</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_hardware</th><th>Marca</th><th>Modelo</th></tr>
+          <tr><td>1</td><td>HP</td><td>EliteDesk 800</td></tr>
+          <tr><td>2</td><td>Dell</td><td>Latitude 3420</td></tr>
+          <tr><td>6</td><td>HP</td><td>ProDesk 400</td></tr>
+          <tr><td>9</td><td>Dell</td><td>OptiPlex 3010</td></tr>
+        </table>
+        <div class="rt-more">Todos los HP y Dell</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>IN (lista)</strong> es equivalente a múltiples condiciones OR (<code>Marca='HP' OR Marca='Dell'</code>), pero mucho más legible y eficiente. Si la lista crece (5, 10, 20 marcas), IN sigue siendo limpio; los OR anidados se vuelven inmanejables.</p>
+      <div class="concept-tags"><span class="concept-tag">IN</span><span class="concept-tag">Lista valores</span><span class="concept-tag">= OR múltiple</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 25 ══ -->
+<div class="infographic theme-rose" id="p25">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">25</span></div>
+    <div class="header-text">
+      <p class="proj-category">Subconsulta · IN</p>
+      <h2>Usuarios en Dependencias Existentes</h2>
+      <p class="enunciado">Mostrar usuarios pertenecientes a dependencias existentes usando IN con subconsulta.</p>
+    </div>
+    <div class="header-deco">SUBQ</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span> <span class="op">*</span>
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">USUARIO</span>
+<span class="kw">WHERE</span> id_dependencia
+  <span class="kw">IN</span> <span class="op">(</span>
+    <span class="kw">SELECT</span> id_dependencia
+    <span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">DEPENDENCIA</span>
+  <span class="op">)</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>id_usuario</th><th>Nombre_Usuario</th><th>id_dependencia</th></tr>
+          <tr><td>1</td><td>Juan Perez</td><td>1</td></tr>
+          <tr><td>2</td><td>Ana Gomez</td><td>2</td></tr>
+          <tr><td>50</td><td>Daniela Bravo</td><td>50</td></tr>
+        </table>
+        <div class="rt-more">50 usuarios (todos tienen dep. válida)</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p>La <strong>subconsulta</strong> dentro de IN se ejecuta primero, produciendo la lista de todos los id_dependencia existentes en la tabla DEPENDENCIA. Luego, la consulta externa filtra los usuarios cuyo id_dependencia esté en esa lista. Es el patrón base de la programación modular en SQL.</p>
+      <div class="concept-tags"><span class="concept-tag">Subconsulta</span><span class="concept-tag">IN dinámico</span><span class="concept-tag">Referencia cruzada</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 26 ══ -->
+<div class="infographic theme-butter" id="p26">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">26</span></div>
+    <div class="header-text">
+      <p class="proj-category">Funciones de Fecha · YEAR</p>
+      <h2>Extraer el Año de Registro</h2>
+      <p class="enunciado">Mostrar el año de registro de cada equipo.</p>
+    </div>
+    <div class="header-deco">YEAR</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  Fecha_Registro<span class="op">,</span>
+  <span class="fn">YEAR</span><span class="op">(</span>Fecha_Registro<span class="op">)</span>
+    <span class="kw">AS</span> [Año de Registro]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Fecha_Registro</th><th>Año de Registro</th></tr>
+          <tr><td>TEC-001</td><td>2026-01-10</td><td>2026</td></tr>
+          <tr><td>TEC-002</td><td>2026-01-11</td><td>2026</td></tr>
+          <tr><td>TEC-050</td><td>2026-02-28</td><td>2026</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>YEAR(fecha)</strong> extrae solo la parte del año de un campo DATE o DATETIME. Devuelve un entero (p.ej. 2026). Es equivalente a <code>DATEPART(year, fecha)</code>. Permite agrupar por año, filtrar por año, o construir reportes anuales sin convertir la fecha a texto.</p>
+      <div class="concept-tags"><span class="concept-tag">YEAR()</span><span class="concept-tag">Funciones fecha</span><span class="concept-tag">Extracción temporal</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 27 ══ -->
+<div class="infographic theme-powder" id="p27">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">27</span></div>
+    <div class="header-text">
+      <p class="proj-category">Funciones de Fecha · MONTH / DAY</p>
+      <h2>Extraer Mes y Día de Registro</h2>
+      <p class="enunciado">Mostrar mes y día de registro de los equipos.</p>
+    </div>
+    <div class="header-deco">MM/DD</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  <span class="fn">MONTH</span><span class="op">(</span>Fecha_Registro<span class="op">)</span>
+    <span class="kw">AS</span> [Mes de Registro]<span class="op">,</span>
+  <span class="fn">DAY</span><span class="op">(</span>Fecha_Registro<span class="op">)</span>
+    <span class="kw">AS</span> [Día de Registro]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Mes de Registro</th><th>Día de Registro</th></tr>
+          <tr><td>TEC-001</td><td>1</td><td>10</td></tr>
+          <tr><td>TEC-020</td><td>1</td><td>29</td></tr>
+          <tr><td>TEC-021</td><td>1</td><td>30</td></tr>
+          <tr><td>TEC-023</td><td>2</td><td>1</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>MONTH(fecha)</strong> retorna el número del mes (1-12) y <strong>DAY(fecha)</strong> retorna el día del mes (1-31). Ambas son funciones simétricas a YEAR. Los 50 equipos fueron registrados en enero y febrero de 2026 según los datos insertados.</p>
+      <div class="concept-tags"><span class="concept-tag">MONTH()</span><span class="concept-tag">DAY()</span><span class="concept-tag">Componentes fecha</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 28 ══ -->
+<div class="infographic theme-mint" id="p28">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">28</span></div>
+    <div class="header-text">
+      <p class="proj-category">Aritmética de Fechas · DATEADD</p>
+      <h2>Calcular Fecha de Próxima Revisión</h2>
+      <p class="enunciado">Calcular una fecha futura sumando 30 días al registro.</p>
+    </div>
+    <div class="header-deco">+30d</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  Fecha_Registro<span class="op">,</span>
+  <span class="fn">DATEADD</span><span class="op">(</span><span class="al">day</span><span class="op">,</span> <span class="num">30</span><span class="op">,</span> Fecha_Registro<span class="op">)</span>
+    <span class="kw">AS</span> [Próxima Revisión Proyectada]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Fecha_Registro</th><th>Próxima Revisión</th></tr>
+          <tr><td>TEC-001</td><td>2026-01-10</td><td>2026-02-09</td></tr>
+          <tr><td>TEC-002</td><td>2026-01-11</td><td>2026-02-10</td></tr>
+          <tr><td>TEC-020</td><td>2026-01-29</td><td>2026-02-28</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>DATEADD(intervalo, cantidad, fecha)</strong> suma una cantidad de intervalos (day, month, year, hour, etc.) a una fecha. Aquí sumamos 30 días a Fecha_Registro para obtener la fecha de la próxima revisión programada. SQL Server maneja automáticamente los cambios de mes y año.</p>
+      <div class="concept-tags"><span class="concept-tag">DATEADD</span><span class="concept-tag">Intervalo day</span><span class="concept-tag">Fecha futura</span><span class="concept-tag">Planificación</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 29 ══ -->
+<div class="infographic theme-peach" id="p29">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">29</span></div>
+    <div class="header-text">
+      <p class="proj-category">Diferencia de Fechas · DATEDIFF</p>
+      <h2>Días de Antigüedad en el Sistema</h2>
+      <p class="enunciado">Calcular los días transcurridos desde el registro hasta hoy.</p>
+    </div>
+    <div class="header-deco">DIFF</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  Fecha_Registro<span class="op">,</span>
+  <span class="fn">DATEDIFF</span><span class="op">(</span><span class="al">day</span><span class="op">,</span>
+    Fecha_Registro<span class="op">,</span>
+    <span class="fn">GETDATE</span><span class="op">())</span>
+    <span class="kw">AS</span> [Días de Antigüedad]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Fecha_Registro</th><th>Días Antigüedad</th></tr>
+          <tr><td>TEC-001</td><td>2026-01-10</td><td>~140 días</td></tr>
+          <tr><td>TEC-050</td><td>2026-02-28</td><td>~91 días</td></tr>
+        </table>
+        <div class="rt-more">Varía según la fecha actual de ejecución</div>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>DATEDIFF(intervalo, fecha_inicio, fecha_fin)</strong> calcula la diferencia entre dos fechas en el intervalo especificado. <strong>GETDATE()</strong> retorna la fecha y hora actuales del servidor. El resultado cambia cada día que se ejecuta la consulta, haciendo este cálculo completamente dinámico.</p>
+      <div class="concept-tags"><span class="concept-tag">DATEDIFF</span><span class="concept-tag">GETDATE()</span><span class="concept-tag">Antigüedad</span><span class="concept-tag">Dinámico</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ PROYECTO 30 ══ -->
+<div class="infographic theme-lilac" id="p30">
+  <div class="infographic-header">
+    <div class="proj-number-badge"><span class="proj-label">PROJ</span><span class="proj-num">30</span></div>
+    <div class="header-text">
+      <p class="proj-category">Formato de Fechas · CONVERT</p>
+      <h2>Convertir Fecha a Formato dd/mm/yyyy</h2>
+      <p class="enunciado">Mostrar fechas en formato estándar latino usando CONVERT.</p>
+    </div>
+    <div class="header-deco">103</div>
+  </div>
+  <div class="infographic-body">
+    <div class="code-panel">
+      <div class="code-panel-header"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="code-panel-title">SQLQuery.sql</span></div>
+      <pre><span class="kw">SELECT</span>
+  Cod_Tecnologia<span class="op">,</span>
+  <span class="fn">CONVERT</span><span class="op">(</span><span class="fn">VARCHAR</span><span class="op">(</span><span class="num">10</span><span class="op">),</span>
+    Fecha_Registro<span class="op">,</span>
+    <span class="num">103</span><span class="op">)</span>
+    <span class="kw">AS</span> [Formato Estándar Latino]
+<span class="kw">FROM</span> dbo<span class="op">.</span><span class="al">EQUIPO</span><span class="op">;</span>
+
+<span class="cm">-- Códigos CONVERT populares:
+-- 103: dd/mm/yyyy (estándar UK/Latin)
+-- 101: mm/dd/yyyy (estándar US)
+-- 112: yyyymmdd  (ISO básico)
+-- 120: yyyy-mm-dd hh:mm:ss (ODBC)</span></pre>
+    </div>
+    <div class="result-panel">
+      <div class="result-table-wrap">
+        <div class="rt-header"><span class="rt-icon">📊</span><span class="rt-title">Resultado esperado</span></div>
+        <table class="rt">
+          <tr><th>Cod_Tecnologia</th><th>Formato Estándar Latino</th></tr>
+          <tr><td>TEC-001</td><td>10/01/2026</td></tr>
+          <tr><td>TEC-020</td><td>29/01/2026</td></tr>
+          <tr><td>TEC-023</td><td>01/02/2026</td></tr>
+          <tr><td>TEC-050</td><td>28/02/2026</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="explain-panel full-width">
+      <h4>💡 ¿Qué hicimos?</h4>
+      <p><strong>CONVERT(tipo_destino, expresión, estilo)</strong> convierte la fecha al formato especificado por el código de estilo. El estilo <code>103</code> es el formato <strong>dd/mm/yyyy</strong> (británico/latinoamericano). El resultado es VARCHAR, no DATE, por lo que ya no se puede hacer aritmética de fechas con él, pero sí mostrarlo correctamente en reportes para usuarios hispanos.</p>
+      <div class="concept-tags"><span class="concept-tag">CONVERT</span><span class="concept-tag">Estilo 103</span><span class="concept-tag">dd/mm/yyyy</span><span class="concept-tag">Localización</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /projects-wrapper -->
+
+<!-- DIVIDER -->
+<div class="divider">━━━━━━━━━━━━━━━━ FIN DE ACTIVIDAD No 08 ━━━━━━━━━━━━━━━━</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Base de Datos II</div>
+  <strong>Universidad Peruana Los Andes · Facultad de Ingeniería</strong><br>
+  Escuela Profesional de Ingeniería de Sistemas y Computación<br>
+  Actividad No 08 · Guía de Laboratorio T-SQL · 30 Proyectos<br>
+  <br>
+  Docente: <strong>Mg. Ing. Raúl Fernández Bejarano</strong> · 2024<br>
+  Base de datos: <strong>InventarioTecnológico</strong> · Motor: <strong>SQL Server · T-SQL</strong>
+</footer>
+
+<script>
+// Sticky bar
+const stickyBar = document.getElementById('stickyBar');
+const sbFill    = document.getElementById('sbFill');
+const sbLabel   = document.getElementById('sbLabel');
+const projects  = document.querySelectorAll('.infographic');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) stickyBar.classList.add('visible');
+  else stickyBar.classList.remove('visible');
+
+  // Track current project
+  let current = 1;
+  projects.forEach((p, i) => {
+    const rect = p.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.5) current = i + 1;
+  });
+  sbLabel.textContent = `Proyecto ${current}/30`;
+  sbFill.style.width  = (current / 30 * 100) + '%';
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Intersection animation
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+projects.forEach(p => {
+  p.style.animationPlayState = 'paused';
+  io.observe(p);
+});
+</script>
+</body>
+</html>
